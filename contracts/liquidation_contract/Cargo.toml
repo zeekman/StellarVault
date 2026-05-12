@@ -1,0 +1,18 @@
+[package]
+name = "liquidation_contract"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+lending_pool_contract = { path = "../lending_pool_contract", features = ["testutils"] }
+price_oracle_contract = { path = "../price_oracle_contract", features = ["testutils"] }
+
+[features]
+testutils = ["soroban-sdk/testutils"]
